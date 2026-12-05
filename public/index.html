@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Газель Грузоперевозки - Доставка по Москве</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://api-maps.yandex.ru/2.1/?apikey=YOUR_YANDEX_MAPS_KEY&lang=ru_RU"></script>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">🚚 Газель Грузоперевозки</div>
+      <ul class="nav-links">
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+        <li><button id="login-btn" class="btn-primary">Вход</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Главный баннер -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1>Быстрая доставка грузов по Москве</h1>
+        <p>Доставляем на газелях по всей Москве за 24 часа</p>
+        <button class="btn-large" onclick="showOrderForm()">Заказать доставку</button>
+      </div>
+    </section>
+
+    <!-- Форма заказа -->
+    <section id="order-section" class="hidden">
+      <div class="container">
+        <h2>Оформить заказ</h2>
+        <form id="order-form" class="order-form">
+          <div class="form-group">
+            <label>Ваше имя*</label>
+            <input type="text" id="name" required>
+          </div>
+          <div class="form-group">
+            <label>Телефон*</label>
+            <input type="tel" id="phone" required>
+          </div>
+          <div class="form-group">
+            <label>Откуда везти*</label>
+            <input type="text" id="from" placeholder="Адрес отправления" required>
+          </div>
+          <div class="form-group">
+            <label>Куда везти*</label>
+            <input type="text" id="to" placeholder="Адрес доставки" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Вес груза (кг)</label>
+              <input type="number" id="weight" min="1" max="1500">
+            </div>
+            <div class="form-group">
+              <label>Объем (м³)</label>
+              <input type="number" id="volume" min="0.1" max="12" step="0.1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Описание груза</label>
+            <textarea id="description" rows="3" placeholder="Опишите содержимое груза"></textarea>
+          </div>
+          <div class="price-info">
+            <p>Примерная стоимость: <strong id="price">500</strong> ₽</p>
+          </div>
+          <button type="submit" class="btn-primary">Подтвердить заказ</button>
+        </form>
+        <div id="map" class="map"></div>
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section id="services" class="services">
+      <div class="container">
+        <h2>Наши услуги</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">📦</div>
+            <h3>Стандартная доставка</h3>
+            <p>Доставка грузов весом до 1500 кг по Москве в течение 24 часов</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">⚡</div>
+            <h3>Экспресс доставка</h3>
+            <p>Срочная доставка за 2-4 часа в пределах МКАД</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📍</div>
+            <h3>Отслеживание</h3>
+            <p>Отслеживайте ваш груз в реальном времени на карте</p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">💰</div>
+            <h3>Прозрачные цены</h3>
+            <p>Нет скрытых платежей, расчет по километраж и весу</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Цены -->
+    <section id="prices" class="prices">
+      <div class="container">
+        <h2>Тарифы</h2>
+        <table class="prices-table">
+          <thead>
+            <tr>
+              <th>Тип доставки</th>
+              <th>Базовая цена</th>
+              <th>Цена за км</th>
+              <th>Макс вес</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Газель 3</td>
+              <td>500 ₽</td>
+              <td>25 ₽/км</td>
+              <td>1500 кг</td>
+            </tr>
+            <tr>
+              <td>Газель Бизнес</td>
+              <td>700 ₽</td>
+              <td>30 ₽/км</td>
+              <td>2000 кг</td>
+            </tr>
+            <tr>
+              <td>Экспресс (до 4ч)</td>
+              <td>1000 ₽</td>
+              <td>40 ₽/км</td>
+              <td>1500 кг</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="contacts">
+      <div class="container">
+        <h2>Контакты</h2>
+        <div class="contacts-grid">
+          <div class="contact-item">
+            <h3>📞 Телефон</h3>
+            <p><a href="tel:+79637575505">+7 963 757 5505</a></p>
+          </div>
+          <div class="contact-item">
+            <h3>✉️ Email</h3>
+            <p><a href="mailto:dahud9162@gmail.com">dahud9162@gmail.com</a></p>
+          </div>
+          <div class="contact-item">
+            <h3>🕐 Время работы</h3>
+            <p>24/7 - Круглосуточно</p>
+          </div>
+          <div class="contact-item">
+            <h3>📍 Город</h3>
+            <p>Москва и МО</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Газель Грузоперевозки. Все права защищены.</p>
+      <div class="footer-links">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Условия использования</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно входа -->
+  <div id="login-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Вход в систему</h2>
+      <form id="login-form">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Пароль" required>
+        <button type="submit" class="btn-primary">Войти</button>
+      </form>
+      <p>Нет аккаунта? <a href="#" onclick="showRegister()">Зарегистрироваться</a></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

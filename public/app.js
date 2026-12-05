@@ -5,6 +5,11 @@ function showOrderForm() {
   section.scrollIntoView({ behavior: 'smooth' });
 }
 
+// Перейти к заказу (используется для кнопок "Выбрать")
+function goToOrder() {
+  showOrderForm();
+}
+
 // Показать окно входа
 document.getElementById('login-btn').addEventListener('click', () => {
   document.getElementById('login-modal').classList.remove('hidden');

@@ -47,6 +47,34 @@ function calculatePrice() {
   const totalPrice = basePrice + weightPrice;
   
   document.getElementById('price').textContent = totalPrice.toLocaleString('ru-RU');
+
+  // Расчет времени приезда
+  calculateArrivalTime();
+}
+
+function calculateArrivalTime() {
+  // Минимум 1 час, максимум 2.5 часа
+  const minTime = 60; // минуты
+  const maxTime = 150; // минуты
+  
+  // Генерируем случайное время от 1 до 2.5 часов
+  const randomTime = Math.floor(Math.random() * (maxTime - minTime + 1)) + minTime;
+  
+  const hours = Math.floor(randomTime / 60);
+  const minutes = randomTime % 60;
+  
+  let timeText = '';
+  if (hours === 1 && minutes === 0) {
+    timeText = '~1 час';
+  } else if (hours === 1) {
+    timeText = `~1 час ${minutes} мин`;
+  } else if (hours === 2 && minutes === 0) {
+    timeText = '~2 часа';
+  } else {
+    timeText = `~${hours} часа ${minutes} мин`;
+  }
+  
+  document.getElementById('arrivalTime').textContent = timeText;
 }
 
 // Обработка формы заказа

@@ -12,6 +12,15 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Логирование всех запросов
+app.use((req, res, next) => {
+  console.log(`\n📡 ${req.method} ${req.path}`);
+  if (Object.keys(req.body).length > 0) {
+    console.log('Body:', req.body);
+  }
+  next();
+});
+
 // Routes
 app.use('/api/orders', require('./routes/orders'));
 app.use('/api/auth', require('./routes/auth'));
@@ -25,5 +34,7 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`Сервер запущен на порту ${PORT}`);
+  console.log(`\n${'='.repeat(60)}`);
+  console.log(`✅ Сервер запущен на порту ${PORT}`);
+  console.log(`${'='.repeat(60)}\n`);
 });
